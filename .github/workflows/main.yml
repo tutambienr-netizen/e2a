@@ -1,1 +1,18 @@
+name: Convertir exe a apk
 
+on:
+  workflow_dispatch:
+
+jobs:
+  convertir:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar convertidor
+        run: Invoke-WebRequest -Uri "https://github.com/ifilex/e2a/releases/download/v1.07/exe2apk-1.07.exe" -OutFile "exe2apk.exe"
+      - name: Convertir
+        run: ./exe2apk.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-convertido
+          path: "*.apk"
